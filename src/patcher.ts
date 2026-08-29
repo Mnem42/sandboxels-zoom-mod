@@ -1,9 +1,12 @@
-import NUMLIST_CSS from "../assets/numlist.css"
 import CustomSettingsManager from "./custom_settings"
+
+import NUMLIST_CSS from "../assets/numlist.css"
 import MAIN_CSS from "../assets/main.css"
 import MULTISETTING_CSS from "../assets/multisetting.css"
+import MEDIA_CSS from "../assets/media.css"
 import CTRL_INFO from "../assets/ctrl_info.html"
 import FLOATER from "../assets/floater.html"
+
 export default class Patcher {
     public zoom_data_div: HTMLElement
     floater_div: HTMLElement
@@ -15,7 +18,7 @@ export default class Patcher {
         this.settings = settings
 
         const style_div = document.createElement("style")
-        style_div.innerHTML = MAIN_CSS
+        style_div.innerHTML = MAIN_CSS + MEDIA_CSS
 
         document.head.appendChild(style_div)
 

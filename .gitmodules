@@ -1,6 +1,3 @@
-[submodule "sandboxels"]
-	path = sandboxels
-	url = https://github.com/R74nCom/sandboxels
 [submodule "types"]
 	path = Sandboxels-Types
 	url = https://github.com/R74nCom/Sandboxels-Types

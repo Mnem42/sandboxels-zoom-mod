@@ -154,7 +154,6 @@ export const def_classes = () => {
 
                 const select_btn = document.createElement("button")
                 select_btn.classList.add("zm_ms_selbtn")
-                select_btn.innerText = "#"
 
                 const built_item = setting.build()
                 built_item.classList.add("zm_ms_item")

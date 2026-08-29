@@ -24,6 +24,8 @@ export default class CustomSettingsManager {
     public pan_zeroing_en: Setting<boolean>
     public zoom_zeroing_en: Setting<boolean>
 
+    public reset_on_reset: Setting<boolean>
+
     constructor(on_edit: { cb: (settings: CustomSettingsManager) => void }) {
         const { Numlist, MultiSetting, SettingGroup } = def_classes()
 
@@ -132,6 +134,15 @@ export default class CustomSettingsManager {
             validator
         )
 
+        this.reset_on_reset = new Setting(
+            "Reset zoom on reset",
+            "en_ror",
+            settingType.BOOLEAN,
+            false,
+            true,
+            "Resets zoom when the canvas is reset. Required to persist zoom after undo/redo",
+            validator
+        )
         const zoom_levels = new Numlist(
             "Zoom levels",
             "zoom_levels",
@@ -204,6 +215,11 @@ export default class CustomSettingsManager {
             undefined, 
             this.canvas_bkg, 
             this.show_pos,
+            this.reset_on_reset
+        )
+        
+        settings_tab.registerSettings(
+            "Floater",
             this.show_floater,
             this.floater_scale
         )

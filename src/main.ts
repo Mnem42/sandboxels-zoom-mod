@@ -14,5 +14,14 @@ dependOn("betterSettings.js", () => {
         dependOn("worldEdit.js", () => patch_worldedit(handler))
         
         on_change.cb = () => patcher.update_from_settings()
+
+
+        const q = 
+            "#betterSettings\\/div\\/zoom\\.js" +
+            "input[id^=betterSettings],select[id^=betterSettings]"
+
+        document
+            .querySelectorAll(q)
+            .forEach((x) => x.classList.add("settingsInput"));
     })
 }, true);

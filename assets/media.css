@@ -1,0 +1,28 @@
+@media (pointer=coarse) {
+    #zm_floater_container#zm_floater_container {
+        width: calc(40% * var(--zm-floater-scale));
+        height: auto;
+
+        &:has(#zm_collapse[data-collapsed="true"]) {
+            width: calc(40% / 3 * var(--zm-floater-scale));
+        }
+    }
+}
+
+@media (pointer:coarse) and (orientation:landscape) {
+    #zm_floater_container#zm_floater_container {
+        width: auto;
+        top: 5px;
+    
+        &:has(#zm_collapse[data-collapsed="true"]) {
+            width: calc(40% / 3 * var(--zm-floater-scale));
+        }
+    }
+}
+
+@media not (pointer: coarse) {
+    #zm_floater_container:has(#zm_collapse[data-collapsed="true"]) {
+        width: calc(33px * var(--zm-floater-scale));
+    }
+}
+

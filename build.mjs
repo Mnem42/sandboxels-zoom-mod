@@ -6,7 +6,7 @@ const MOD_NAME = "zoom"
 
 // Change this to something else if you want to make it go somewhere that it
 // normally wouldn't
-const OUT_FILE = `sandboxels/mods/${MOD_NAME}.js`
+const OUT_FILE = `Sandboxels-Mods/mods/${MOD_NAME}.js`
 
 await esbuild.build({
     entryPoints: ['src/main.ts'],
@@ -27,9 +27,7 @@ await esbuild.build({
         js: `// ${MOD_NAME}.js`
     },
 }).then(async (result) =>{
-    let stats = fs.statSync(`sandboxels/mods/${MOD_NAME}.js`)
+    let stats = fs.statSync(OUT_FILE)
     console.log("Build finished")
     console.log("Build output size: ", stats.size, "(B)")
-
-    fs.copyFile(`sandboxels/mods/${MOD_NAME}.js`, `sandboxels-mods/mods/${MOD_NAME}.js`, () => console.log("File copied"))
 })

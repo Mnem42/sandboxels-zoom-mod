@@ -17,7 +17,7 @@ export default class Handler {
         this.patch_floater()
 
         // Redefine to give correct numbers when zoomed
-        window.getMousePos = (canvas, evt) => {
+        window.getMousePos = (_, evt) => {
             if (evt.touches) {
                 evt.preventDefault();
                 // @ts-expect-error going to trust the sandboxels source to be right
@@ -63,9 +63,11 @@ export default class Handler {
         }
 
         runAfterReset(() => {
-            this.zoom_level = 1
-            this.zoom_panning = [0, 0]
-            this.update()
+            if (this.settings.reset_on_reset.value) {
+                this.zoom_level = 1
+                this.zoom_panning = [0, 0]
+                this.update()
+            }
         })
     }
 
