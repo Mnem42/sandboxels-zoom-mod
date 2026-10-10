@@ -11,7 +11,10 @@ dependOn("betterSettings.js", () => {
         const patcher = new Patcher(settings_manager)
         const handler = new Handler(settings_manager, patcher)
     
-        dependOn("worldEdit.js", () => patch_worldedit(handler))
+        dependOn("https://mods.r74n.com/mods/worldEdit.js", () => {
+            console.log("patching worldedit")
+            patch_worldedit(handler)
+        })
         
         on_change.cb = () => patcher.update_from_settings()
 
