@@ -9,6 +9,7 @@
 
 #zm_floater_container:has(#zm_collapse[data-collapsed="true"]) {
     width: calc(33px * var(--zm-floater-scale));
+
     button:not(#zm_collapse) {
         display: none;
     }
@@ -22,19 +23,25 @@
 #zm_floater_container {
     position: absolute;
     display: grid;
+
     right: 5px;
     bottom: 5px;
+
     width: calc(100px * var(--zm-floater-scale));
+    aspect-ratio: 1;
+
     max-width: calc(200px * var(--zm-floater-scale));
     max-height: calc(200px * var(--zm-floater-scale));
-    aspect-ratio: 1;
-    border: 2px solid white;
-    background-color: black;
+
     font-size: calc(120% * var(--zm-floater-scale));
+
+    color: var(--zm-floater-fg);
+    background-color: var(--zm-floater-bg);
+    border: 2px solid var(--zm-floater-fg);
 
     button {
         text-align: center;
-        border: 0px solid white;
+        border: 0px solid var(--zm-floater-fg);
     }
 
     button:where([data-pos="tl"]) { border-width: 0px 2px 2px 0px; }
@@ -64,13 +71,16 @@
 #betterSettings\/div\/zoom\.js .setting-span {
     display: grid;
     grid-template-columns: 230px 1fr;
+
     &:has(> .toggleInput:first-child) {
         display: grid;
     }
+
     input[type="color"] {
         width: 100%;
         border: none;
     }
+
     .toggleInput {
         padding-right: 10%;
         clip-path: none;
@@ -86,6 +96,7 @@
         margin-top: 0.5em;
         margin-bottom: 0.3em;
     }
+
     .zm_multisetting .setting-span {
         grid-template-columns: 210px 1fr;
     }

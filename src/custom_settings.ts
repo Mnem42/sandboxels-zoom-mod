@@ -20,6 +20,8 @@ export default class CustomSettingsManager {
 
     public show_floater: Setting<boolean> 
     public floater_scale: Setting<number>
+    public floater_bg: Setting<string>
+    public floater_fg: Setting<string>
 
     public pan_zeroing_en: Setting<boolean>
     public zoom_zeroing_en: Setting<boolean>
@@ -91,6 +93,27 @@ export default class CustomSettingsManager {
             "The floater scale",
             validator
         );
+
+        this.floater_fg = new Setting(
+            "Canvas foreground", 
+            "floater_fg", 
+            settingType.COLOR, 
+            false, 
+            "#FFFFFF",
+            "Foreground colour for the floater",
+            validator
+        );
+
+        this.floater_bg = new Setting(
+            "Canvas background", 
+            "floater_bg", 
+            settingType.COLOR, 
+            false, 
+            "#000000",
+            "Background colour for the floater",
+            validator
+        );
+
 
         this.show_pos = new Setting(
             "Show position overlay",
@@ -221,7 +244,9 @@ export default class CustomSettingsManager {
         settings_tab.registerSettings(
             "Floater",
             this.show_floater,
-            this.floater_scale
+            this.floater_scale,
+            this.floater_fg,
+            this.floater_bg
         )
         
         settings_tab.registerSettings(

@@ -77,9 +77,12 @@ export default class Patcher {
         this.zoom_data_div.style.display = this.settings.show_pos.value ? "block" : "none"
         this.canvas_div.style.backgroundColor = this.settings.canvas_bkg.value ?? "#252525"
         
-        document.documentElement.style.setProperty(
+        this.floater_div.style.setProperty(
             "--zm-floater-scale",
             this.settings.floater_scale.value.toString()
         )
+        
+        this.floater_div.style.setProperty("--zm-floater-bg", this.settings.floater_bg.value)
+        this.floater_div.style.setProperty("--zm-floater-fg", this.settings.floater_fg.value)
     }
 }
