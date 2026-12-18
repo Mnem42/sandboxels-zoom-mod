@@ -95,7 +95,7 @@ export default class CustomSettingsManager {
         );
 
         this.floater_fg = new Setting(
-            "Canvas foreground", 
+            "Floater foreground", 
             "floater_fg", 
             settingType.COLOR, 
             false, 
@@ -105,7 +105,7 @@ export default class CustomSettingsManager {
         );
 
         this.floater_bg = new Setting(
-            "Canvas background", 
+            "Floater background", 
             "floater_bg", 
             settingType.COLOR, 
             false, 
@@ -113,7 +113,6 @@ export default class CustomSettingsManager {
             "Background colour for the floater",
             validator
         );
-
 
         this.show_pos = new Setting(
             "Show position overlay",

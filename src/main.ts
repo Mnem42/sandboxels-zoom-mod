@@ -18,7 +18,6 @@ dependOn("betterSettings.js", () => {
         
         on_change.cb = () => patcher.update_from_settings()
 
-
         const q = 
             "#betterSettings\\/div\\/zoom\\.js" +
             "input[id^=betterSettings],select[id^=betterSettings]"
